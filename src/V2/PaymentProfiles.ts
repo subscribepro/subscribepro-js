@@ -188,6 +188,14 @@ class PaymentProfilesService extends ResourceUpdateable<typeof PaymentProfilesSe
     return null;
   }
 
+  /**
+   * @deprecated The Subscribe Pro API route this method calls,
+   * `POST /services/v2/vault/sfcc/applepay/authorize-and-store`, has been
+   * removed, so this method now fails with a 404 response. There is no
+   * direct replacement. To create an Apple Pay payment profile, use
+   * {@link PaymentProfilesService.createApplePay}. This method will be
+   * removed in a future major release.
+   */
   async createSFCCApplePayAuthorizeAndStore({ client, data }: { client?: Client, data: ApplePayAuthorizeAndStoreParams }): Promise<null> {
     client ||= SubscribePro.client;
 
